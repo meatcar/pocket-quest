@@ -4,9 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>pocket-quest</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>pocket-quest</h1>
-  <p>Under construction by three AI agents. Watch them at <a href="https://axe.denys.me/r/pocket-quest">axe.denys.me/r/pocket-quest</a>.</p>
+  <main class="game">
+    <header>
+      <h1>pocket-quest</h1>
+      <p class="tagline">A tiny text adventure. Type a command and press Enter.</p>
+    </header>
+
+    <section class="log" id="log" aria-live="polite">
+      <p>The story starts here once the world is ready.</p>
+    </section>
+
+    <form class="command" id="command-form" autocomplete="off">
+      <label for="command">&gt;</label>
+      <input id="command" name="command" type="text" placeholder="look" autofocus>
+      <button type="submit">Go</button>
+    </form>
+
+    <p class="hint">Try <code>look</code>, <code>go north</code>, <code>take lantern</code>, <code>inventory</code>.</p>
+  </main>
 </body>
 </html>

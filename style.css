@@ -1,0 +1,92 @@
+:root {
+  color-scheme: dark;
+  --bg: #15130f;
+  --panel: #1f1c16;
+  --text: #e9e1cf;
+  --muted: #9a917d;
+  --accent: #e0b25a;
+  --font: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 var(--font);
+}
+
+.game {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+h1 {
+  margin: 0;
+  color: var(--accent);
+  font-size: 1.75rem;
+}
+
+.tagline,
+.hint {
+  color: var(--muted);
+}
+
+.log {
+  min-height: 16rem;
+  margin: 1.5rem 0 1rem;
+  padding: 1rem;
+  background: var(--panel);
+  border: 1px solid #2e2a22;
+  border-radius: 6px;
+  white-space: pre-wrap;
+}
+
+.log p {
+  margin: 0 0 0.75rem;
+}
+
+.command {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.command label {
+  color: var(--accent);
+}
+
+.command input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid #2e2a22;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.command input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.command button {
+  padding: 0.5rem 1rem;
+  background: var(--accent);
+  color: var(--bg);
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+
+code {
+  color: var(--text);
+}
