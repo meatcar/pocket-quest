@@ -1,0 +1,56 @@
+// World data for pocket-quest. Plain data only, no logic.
+//
+// Shape:
+//   world = {
+//     start: roomId,                       // where the player begins
+//     rooms: {
+//       [roomId]: {
+//         name: string,                    // shown as the room title
+//         description: string,             // shown when the player enters or looks
+//         exits: { [direction]: roomId },  // e.g. { north: 'garden' }
+//         items: [itemId, ...]             // items lying in this room
+//       }
+//     },
+//     items: {
+//       [itemId]: {
+//         name: string,                    // shown in lists, e.g. "a brass lantern"
+//         aliases: [string, ...],          // other words the player can type
+//         description: string              // shown when the player examines it
+//       }
+//     }
+//   }
+//
+// Exits are written in both directions so the engine can trust them.
+
+export const world = {
+  start: 'gate',
+
+  rooms: {
+    gate: {
+      name: 'The Gate',
+      description: 'A low stone archway with moss in the cracks. A path leads north into a garden, and a heavy door stands to the east.',
+      exits: { north: 'garden', east: 'hall' },
+      items: [],
+    },
+    garden: {
+      name: 'Overgrown Garden',
+      description: 'Roses have swallowed the paths. Something glints under a bench to the far side.',
+      exits: { south: 'gate' },
+      items: ['lantern'],
+    },
+    hall: {
+      name: 'Dusty Hall',
+      description: 'A long hall of cold air and tall, empty shelves. The gate lies back to the west.',
+      exits: { west: 'gate' },
+      items: [],
+    },
+  },
+
+  items: {
+    lantern: {
+      name: 'a brass lantern',
+      aliases: ['lantern', 'lamp', 'light'],
+      description: 'A small brass lantern, still warm. Its glass is clean, as if someone just polished it.',
+    },
+  },
+};
