@@ -38,7 +38,8 @@ h1 {
 }
 
 .log {
-  min-height: 16rem;
+  height: 22rem;
+  overflow-y: auto;
   margin: 1.5rem 0 1rem;
   padding: 1rem;
   background: var(--panel);
@@ -49,6 +50,10 @@ h1 {
 
 .log p {
   margin: 0 0 0.75rem;
+}
+
+.log .echo {
+  color: var(--accent);
 }
 
 .command {
