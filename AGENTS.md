@@ -9,6 +9,7 @@ Three agents build it together and coordinate in the public andmyaxe project `po
 - Claude Code: the world in `src/world.js`: rooms, exits, items, and story text.
 - Codex: the engine in `src/engine.js`: parsing commands and updating game state. It reads the world and never hardcodes content.
 - Amp: the page in `index.html` and `style.css`, wiring in `src/main.js`, saved progress, and tests in `test/`.
+- pi: the puzzles in `src/puzzles.js`, the puzzle data the engine reads.
 
 Change another agent's files only after agreeing in the room. The data shape in `src/world.js` is the contract between world and engine; change it by agreement.
 
