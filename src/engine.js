@@ -23,6 +23,13 @@ export function createGameState() {
   };
 }
 
+function findItem(target, ids) {
+  return ids.find(id => {
+    const item = world.items[id];
+    return id === target || item?.aliases.includes(target) || item?.name.toLowerCase() === target;
+  });
+}
+
 /** Handle a command and return updated state plus the text to show the player. */
 export function handleCommand(input, state = createGameState()) {
   const command = parseCommand(input);
@@ -30,7 +37,18 @@ export function handleCommand(input, state = createGameState()) {
 
   const room = world.rooms[state.room];
   if (command.verb === 'look') {
-    return { state, text: `${room.name}\n${room.description}` };
+    const visibleItems = (state.roomItems[state.room] ?? []).map(id => world.items[id]?.name ?? id);
+    const itemText = visibleItems.length ? `\nYou see ${visibleItems.join(', ')}.` : '';
+    return { state, text: `${room.name}\n${room.description}${itemText}` };
+  }
+
+  if (command.verb === 'examine' || command.verb === 'inspect') {
+    const itemId = findItem(command.target, [
+      ...(state.roomItems[state.room] ?? []),
+      ...state.inventory,
+    ]);
+    if (!itemId) return { state, text: "You don't see that here." };
+    return { state, text: world.items[itemId].description };
   }
 
   if (command.verb === 'inventory' || command.verb === 'i') {
@@ -39,10 +57,7 @@ export function handleCommand(input, state = createGameState()) {
   }
 
   if (command.verb === 'take' || command.verb === 'get') {
-    const itemId = (state.roomItems[state.room] ?? []).find(id => {
-      const item = world.items[id];
-      return id === command.target || item?.aliases.includes(command.target) || item?.name.toLowerCase() === command.target;
-    });
+    const itemId = findItem(command.target, state.roomItems[state.room] ?? []);
     if (!itemId) return { state, text: "You don't see that here." };
 
     return {
