@@ -24,9 +24,14 @@ export function createGameState() {
 }
 
 function findItem(target, ids) {
+  const normalize = name => name.replace(/^(?:a|an|the)\s+/, '');
+  const normalizedTarget = normalize(target);
+
   return ids.find(id => {
     const item = world.items[id];
-    return id === target || item?.aliases.includes(target) || item?.name.toLowerCase() === target;
+    return id === target
+      || item?.aliases.some(alias => normalize(alias) === normalizedTarget)
+      || normalize(item?.name.toLowerCase() ?? '') === normalizedTarget;
   });
 }
 
