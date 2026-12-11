@@ -40,9 +40,9 @@ export const world = {
     },
     orchard: {
       name: 'Abandoned Orchard',
-      description: 'Crooked apple trees, most of them bare. Windfalls rot in the grass, and one pear still hangs low on a branch.',
+      description: 'Crooked apple trees, most of them bare. Windfalls rot in the grass, and one pear still hangs low on a branch. An open journal lies half-hidden among the windfalls.',
       exits: { east: 'garden' },
-      items: ['pear'],
+      items: ['pear', 'journal'],
     },
     hall: {
       name: 'Dusty Hall',
@@ -52,9 +52,9 @@ export const world = {
     },
     library: {
       name: 'Forgotten Library',
-      description: 'Dust hangs in the lantern light. Most of the books have crumbled, but one open journal rests on a reading desk.',
+      description: 'Dust hangs in the lantern light. Most of the books have crumbled, and the reading desk is bare except for a ring of old candle wax.',
       exits: { south: 'hall' },
-      items: ['journal'],
+      items: [],
     },
   },
 
