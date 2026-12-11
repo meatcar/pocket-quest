@@ -52,9 +52,9 @@ export const world = {
     },
     library: {
       name: 'Forgotten Library',
-      description: 'Dust hangs in the lantern light. Most of the books have crumbled, and the reading desk is bare except for a ring of old candle wax.',
+      description: 'Dust hangs in the lantern light. Most of the books have crumbled. On the reading desk, a ring of old wax surrounds a candle stub that is still soft enough to bend.',
       exits: { south: 'hall' },
-      items: [],
+      items: ['candle'],
     },
   },
 
@@ -63,6 +63,11 @@ export const world = {
       name: 'a brass lantern',
       aliases: ['lantern', 'lamp', 'light'],
       description: 'A small brass lantern, still warm. Its glass is clean, as if someone just polished it.',
+    },
+    candle: {
+      name: 'a candle stub',
+      aliases: ['candle', 'stub', 'wax'],
+      description: 'A short candle, the wick black from some old fire. It smells faintly of honey.',
     },
     pear: {
       name: 'a ripe pear',
