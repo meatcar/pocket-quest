@@ -37,6 +37,16 @@ export function handleCommand(input, state = createGameState()) {
 
   const room = world.rooms[state.room];
   if (command.verb === 'look') {
+    if (command.target) {
+      const target = command.target.replace(/^at\s+/, '');
+      const itemId = findItem(target, [
+        ...(state.roomItems[state.room] ?? []),
+        ...state.inventory,
+      ]);
+      if (!itemId) return { state, text: "You don't see that here." };
+      return { state, text: world.items[itemId].description };
+    }
+
     const visibleItems = (state.roomItems[state.room] ?? []).map(id => world.items[id]?.name ?? id);
     const itemText = visibleItems.length ? `\nYou see ${visibleItems.join(', ')}.` : '';
     return { state, text: `${room.name}\n${room.description}${itemText}` };
