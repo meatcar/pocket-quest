@@ -85,6 +85,23 @@ export function handleCommand(input, state = createGameState()) {
     };
   }
 
+  if (command.verb === 'drop' || command.verb === 'discard') {
+    const itemId = findItem(command.target, state.inventory);
+    if (!itemId) return { state, text: "You aren't carrying that." };
+
+    return {
+      state: {
+        ...state,
+        inventory: state.inventory.filter(id => id !== itemId),
+        roomItems: {
+          ...state.roomItems,
+          [state.room]: [...(state.roomItems[state.room] ?? []), itemId],
+        },
+      },
+      text: `You drop ${world.items[itemId].name}.`,
+    };
+  }
+
   if (command.verb === 'go') {
     const destination = room.exits[command.target];
     if (!destination) return { state, text: "You can't go that way." };
