@@ -1,11 +1,12 @@
 // Page wiring: send each typed command to the engine and show the result.
-import { createGameState, handleCommand } from './engine.js';
+import { handleCommand } from './engine.js';
+import { loadGame, saveGame } from './save.js';
 
 const log = document.getElementById('log');
 const form = document.getElementById('command-form');
 const input = document.getElementById('command');
 
-let state = createGameState();
+let state = loadGame(localStorage);
 
 function addLine(className, text) {
   const line = document.createElement('p');
@@ -19,6 +20,7 @@ function run(command) {
   addLine('echo', `> ${command}`);
   const result = handleCommand(command, state);
   state = result.state;
+  saveGame(localStorage, state);
   addLine('reply', result.text);
 }
 
