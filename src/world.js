@@ -40,9 +40,15 @@ export const world = {
     },
     hall: {
       name: 'Dusty Hall',
-      description: 'A long hall of cold air and tall, empty shelves. The gate lies back to the west.',
-      exits: { west: 'gate' },
+      description: 'A long hall of cold air and tall, empty shelves. The gate lies back to the west, and a narrow stair climbs north.',
+      exits: { west: 'gate', north: 'library' },
       items: [],
+    },
+    library: {
+      name: 'Forgotten Library',
+      description: 'Dust hangs in the lantern light. Most of the books have crumbled, but one open journal rests on a reading desk.',
+      exits: { south: 'hall' },
+      items: ['journal'],
     },
   },
 
@@ -51,6 +57,11 @@ export const world = {
       name: 'a brass lantern',
       aliases: ['lantern', 'lamp', 'light'],
       description: 'A small brass lantern, still warm. Its glass is clean, as if someone just polished it.',
+    },
+    journal: {
+      name: 'an open journal',
+      aliases: ['journal', 'book', 'diary'],
+      description: 'The last entry is dated long ago. It reads: "The gate was never meant to be opened from the inside."',
     },
   },
 };
