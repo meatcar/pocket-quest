@@ -34,9 +34,15 @@ export const world = {
     },
     garden: {
       name: 'Overgrown Garden',
-      description: 'Roses have swallowed the paths. Something glints under a bench to the far side.',
-      exits: { south: 'gate' },
+      description: 'Roses have swallowed the paths. Something glints under a bench to the far side. An old orchard gate stands to the west.',
+      exits: { south: 'gate', west: 'orchard' },
       items: ['lantern'],
+    },
+    orchard: {
+      name: 'Abandoned Orchard',
+      description: 'Crooked apple trees, most of them bare. Windfalls rot in the grass, and one pear still hangs low on a branch.',
+      exits: { east: 'garden' },
+      items: ['pear'],
     },
     hall: {
       name: 'Dusty Hall',
@@ -57,6 +63,11 @@ export const world = {
       name: 'a brass lantern',
       aliases: ['lantern', 'lamp', 'light'],
       description: 'A small brass lantern, still warm. Its glass is clean, as if someone just polished it.',
+    },
+    pear: {
+      name: 'a ripe pear',
+      aliases: ['pear', 'fruit'],
+      description: 'Heavy, sweet-smelling, and still cool from the night. Someone must have hung it there on purpose.',
     },
     journal: {
       name: 'an open journal',
